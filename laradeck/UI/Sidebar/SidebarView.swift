@@ -123,6 +123,7 @@ struct SidebarView: View {
                     }
                 } header: {
                     SidebarDatabasesHeader()
+                        .overlayScrollers()
                 }
             }
             if searchText.isEmpty || !filteredServices.isEmpty || showsPhpRow || showsNodeRow {

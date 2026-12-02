@@ -234,7 +234,7 @@ private struct CommandsSettingsView: View {
             } header: {
                 Text("Tool Paths")
             } footer: {
-                Text("Leave override empty to use auto-detection from Homebrew and your login shell PATH.")
+                Text("Leave override empty to use auto-detection: your login shell PATH first (the same tools as in Terminal), then Homebrew.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

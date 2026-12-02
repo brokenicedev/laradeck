@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import DeckProcess
 
 /// One Node.js version installed by nvm (`$NVM_DIR/versions/node/v20.19.2`).
 nonisolated struct NodeInstallation: Hashable, Identifiable, Sendable {

@@ -1,5 +1,6 @@
 import XCTest
 @testable import laradeck
+import DeckProcess
 
 final class FolderWatchTests: XCTestCase {
     func testPathResolverAbsoluteAndRelative() {

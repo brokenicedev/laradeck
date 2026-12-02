@@ -1,4 +1,5 @@
 import Foundation
+import DeckProcess
 
 /// An artisan command selectable in the add-project wizard.
 struct WizardArtisanOption: Identifiable, Hashable {

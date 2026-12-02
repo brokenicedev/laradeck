@@ -186,7 +186,6 @@ final class AppState {
         self.dumpService = DumpService.shared
         self.mockAPIService = MockAPIService.shared
 
-        RuntimeResolver.shared.loadPersistedOverrides()
         #if SPARKLE
         _ = SparkleUpdaterController.shared
         #endif

@@ -2,6 +2,7 @@ import SwiftUI
 import AppKit
 import UserNotifications
 import DeckDesign
+import DeckProcess
 
 struct SettingsView: View {
     @Environment(AppState.self) private var appState
@@ -204,15 +205,17 @@ private struct CommandsSettingsView: View {
     var body: some View {
         Form {
             Section {
-                ForEach(RuntimeResolver.knownTools, id: \.self) { tool in
+                ForEach(RuntimeResolver.laradeckTools, id: \.self) { tool in
                     VStack(alignment: .leading, spacing: 4) {
                         TextField("Override path", text: Binding(
                             get: { overridePaths[tool] ?? "" },
                             set: { newValue in
                                 overridePaths[tool] = newValue
                                 let trimmed = newValue.trimmingCharacters(in: .whitespaces)
-                                RuntimeResolver.shared.setOverride(trimmed.isEmpty ? nil : trimmed, for: tool)
-                                Task { await refreshResolved(for: tool) }
+                                Task {
+                                    await RuntimeResolver.shared.setOverride(trimmed.isEmpty ? nil : trimmed, for: tool)
+                                    await refreshResolved(for: tool)
+                                }
                             }
                         ), prompt: Text(tool))
                         .font(.system(.body, design: .monospaced))
@@ -238,8 +241,8 @@ private struct CommandsSettingsView: View {
         }
         .padding(20)
         .task {
-            let saved = RuntimeResolver.shared.allOverrides()
-            for tool in RuntimeResolver.knownTools {
+            let saved = await RuntimeResolver.shared.overrides()
+            for tool in RuntimeResolver.laradeckTools {
                 overridePaths[tool] = saved[tool] ?? ""
                 await refreshResolved(for: tool)
             }
@@ -247,6 +250,6 @@ private struct CommandsSettingsView: View {
     }
 
     private func refreshResolved(for tool: String) async {
-        resolvedPaths[tool] = await RuntimeResolver.shared.resolvePath(for: tool) ?? "Not found"
+        resolvedPaths[tool] = await RuntimeResolver.shared.resolve(tool) ?? "Not found"
     }
 }

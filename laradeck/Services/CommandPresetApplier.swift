@@ -1,4 +1,5 @@
 import Foundation
+import DeckProcess
 
 /// Applies global command presets to a project's process list.
 nonisolated enum CommandPresetApplier {

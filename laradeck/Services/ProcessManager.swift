@@ -1,6 +1,7 @@
 import Foundation
 import Darwin
 import Observation
+import DeckProcess
 
 /// Starts, stops and monitors Laravel/Sail/custom processes via Foundation.Process, over a real
 /// pseudo-terminal rather than a plain pipe — color-detecting tools (Symfony Console, chalk,
@@ -990,7 +991,7 @@ final class ProcessManager {
             if let sailPath = runtimeResolver.sailBinary(inProject: project.path) {
                 return sailPath
             }
-            return await runtimeResolver.resolvePath(for: "sail")
+            return await runtimeResolver.resolve("sail")
         }
         if NvmLocator.nodeTools.contains(name), let bin = NvmLocator.binDirectory(for: project) {
             let candidate = (bin as NSString).appendingPathComponent(name)
@@ -998,6 +999,6 @@ final class ProcessManager {
                 return candidate
             }
         }
-        return await runtimeResolver.resolvePath(for: name)
+        return await runtimeResolver.resolve(name)
     }
 }

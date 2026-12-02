@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import DeckProcess
 
 nonisolated struct DockerServiceStatus: Identifiable, Hashable {
     let id = UUID()
@@ -78,7 +79,7 @@ final class DockerManager {
     var isDaemonRunning: Bool { daemonState == .running }
 
     func refreshDaemonState() async {
-        guard let dockerPath = await runtimeResolver.resolvePath(for: "docker") else {
+        guard let dockerPath = await runtimeResolver.resolve("docker") else {
             daemonState = .notInstalled
             return
         }
@@ -113,7 +114,7 @@ final class DockerManager {
     /// `docker system df` can take a few seconds with a large build cache.
     func refreshDiskUsage() async {
         guard isDaemonRunning, !isLoadingDiskUsage,
-              let dockerPath = await runtimeResolver.resolvePath(for: "docker") else { return }
+              let dockerPath = await runtimeResolver.resolve("docker") else { return }
         isLoadingDiskUsage = true
         defer { isLoadingDiskUsage = false }
         let (success, output) = await run(
@@ -127,7 +128,7 @@ final class DockerManager {
 
     /// Lists what a cleanup would remove (`docker system df -v`). Nil when Docker can't be read.
     func prunePreview(_ kind: DockerPruneKind) async -> DockerPrunePreview? {
-        guard isDaemonRunning, let dockerPath = await runtimeResolver.resolvePath(for: "docker") else { return nil }
+        guard isDaemonRunning, let dockerPath = await runtimeResolver.resolve("docker") else { return nil }
         let (success, output) = await run(
             executable: dockerPath,
             arguments: ["system", "df", "-v", "--format", "{{json .}}"],
@@ -147,7 +148,7 @@ final class DockerManager {
     /// `pruneOutput`, then re-reads disk usage.
     func prune(_ kind: DockerPruneKind) async -> PruneResult {
         guard isDaemonRunning, pruning == nil,
-              let dockerPath = await runtimeResolver.resolvePath(for: "docker") else {
+              let dockerPath = await runtimeResolver.resolve("docker") else {
             return PruneResult(success: false, message: "Docker isn't running.")
         }
         pruning = kind
@@ -264,7 +265,7 @@ final class DockerManager {
         let key = containerLogKey(projectId: project.id, service: service)
         stopTailingContainerLogs(projectId: project.id, service: service)
 
-        guard let dockerPath = await runtimeResolver.resolvePath(for: "docker") else { return }
+        guard let dockerPath = await runtimeResolver.resolve("docker") else { return }
         let buffer = containerLogBuffer(projectId: project.id, service: service)
         buffer.clear()
 
@@ -334,7 +335,7 @@ final class DockerManager {
     }
 
     func composeStatus(projectPath: String) async -> [DockerServiceStatus] {
-        guard let dockerPath = await runtimeResolver.resolvePath(for: "docker") else { return [] }
+        guard let dockerPath = await runtimeResolver.resolve("docker") else { return [] }
         // --all so stopped containers (e.g. after a per-service Stop) still show up — otherwise
         // they'd vanish from the list instead of offering a way back to Play.
         let (_, output) = await run(executable: dockerPath, arguments: ["compose", "ps", "--all", "--format", "json"], workingDirectory: projectPath)
@@ -456,7 +457,7 @@ final class DockerManager {
         busyProjectIds.insert(project.id)
         defer { busyProjectIds.remove(project.id) }
 
-        guard let dockerPath = await runtimeResolver.resolvePath(for: "docker") else {
+        guard let dockerPath = await runtimeResolver.resolve("docker") else {
             let result = DockerCommandResult(
                 success: false,
                 output: "Could not find the \"docker\" command — is Docker installed and in your PATH?"

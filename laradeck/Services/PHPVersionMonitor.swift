@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import DeckProcess
 
 nonisolated enum PHPVersionStatus: Equatable {
     case unknown
@@ -27,7 +28,7 @@ final class PHPVersionMonitor {
     private(set) var status: PHPVersionStatus = .unknown
 
     func refresh() async {
-        guard let phpPath = await runtimeResolver.resolvePath(for: "php") else {
+        guard let phpPath = await runtimeResolver.resolve("php") else {
             status = .notInstalled
             return
         }

@@ -1,5 +1,6 @@
 import DBEngineKit
 import Foundation
+import DeckProcess
 
 /// Read-only helpers for database containers (DockerDatabase): list / create databases with
 /// the client inside the container, and tail its logs. They never touch the Compose output
@@ -66,7 +67,7 @@ extension DockerManager {
     /// `docker compose <args>` in the project folder; stdout only unless `mergeStderr`.
     func composeQuery(_ arguments: [String], projectPath: String, stdin: String? = nil,
                       mergeStderr: Bool = false) async -> (success: Bool, output: String) {
-        guard let docker = await RuntimeResolver.shared.resolvePath(for: "docker") else { return (false, "") }
+        guard let docker = await RuntimeResolver.shared.resolve("docker") else { return (false, "") }
         var environment = await RuntimeResolver.shared.loginShellEnvironment()
         if environment.isEmpty { environment = ProcessInfo.processInfo.environment }
         environment["NO_COLOR"] = "1"

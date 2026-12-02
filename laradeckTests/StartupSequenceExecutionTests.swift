@@ -1,5 +1,6 @@
 import XCTest
 @testable import laradeck
+import DeckProcess
 
 /// End-to-end coverage of Start All / manual attached starts: real (but tiny) processes through
 /// `ProcessManager` and `StartupSequenceRunner`. Same-level siblings with no pause arm together;

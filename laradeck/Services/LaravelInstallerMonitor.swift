@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import DeckProcess
 
 nonisolated enum LaravelInstallerStatus: Equatable {
     case unknown
@@ -32,7 +33,7 @@ final class LaravelInstallerMonitor {
     private(set) var status: LaravelInstallerStatus = .unknown
 
     func refresh() async {
-        guard let laravelPath = await runtimeResolver.resolvePath(for: "laravel") else {
+        guard let laravelPath = await runtimeResolver.resolve("laravel") else {
             status = .notInstalled
             return
         }

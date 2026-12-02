@@ -373,7 +373,9 @@ use_exported_app() {
     echo "The app is $app_version ($app_build) but the project is $VERSION ($BUILD): archive again or fix the version." >&2
     exit 1
   fi
-  if [[ "$(cd "$source" && pwd -P)" == "$(cd "$DIST_DIR" 2>/dev/null && pwd -P)/$APP_NAME.app" ]]; then
+  # Already the app in dist/: compare the files, not the names (APFS ignores case, so
+  # dist/laradeck.app IS dist/LaraDeck.app and deleting one would delete the source).
+  if [[ -e "$APP_PATH" && "$source" -ef "$APP_PATH" ]]; then
     return
   fi
   mkdir -p "$DIST_DIR"

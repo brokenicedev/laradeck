@@ -12,6 +12,7 @@
 		DB0E0001A1B2C3D4E5F60001 /* DBEngineKit in Frameworks */ = {isa = PBXBuildFile; productRef = DB0E0002A1B2C3D4E5F60002 /* DBEngineKit */; };
 		DB0E0004A1B2C3D4E5F60004 /* PhpSwitcherCore in Frameworks */ = {isa = PBXBuildFile; productRef = DB0E0005A1B2C3D4E5F60005 /* PhpSwitcherCore */; };
 		DB0E0007A1B2C3D4E5F60007 /* DumpKit in Frameworks */ = {isa = PBXBuildFile; productRef = DB0E0008A1B2C3D4E5F60008 /* DumpKit */; };
+		DE0C0001A1B2C3D4E5F60001 /* DeckGit in Frameworks */ = {isa = PBXBuildFile; productRef = DE0C0002A1B2C3D4E5F60002 /* DeckGit */; };
 		MA0E0007A1B2C3D4E5F60007 /* MockAPIKit in Frameworks */ = {isa = PBXBuildFile; productRef = MA0E0008A1B2C3D4E5F60008 /* MockAPIKit */; };
 /* End PBXBuildFile section */
 
@@ -66,6 +67,7 @@
 				DB0E0001A1B2C3D4E5F60001 /* DBEngineKit in Frameworks */,
 				DB0E0004A1B2C3D4E5F60004 /* PhpSwitcherCore in Frameworks */,
 				DB0E0007A1B2C3D4E5F60007 /* DumpKit in Frameworks */,
+				DE0C0001A1B2C3D4E5F60001 /* DeckGit in Frameworks */,
 				MA0E0007A1B2C3D4E5F60007 /* MockAPIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -124,6 +126,7 @@
 				DB0E0002A1B2C3D4E5F60002 /* DBEngineKit */,
 				DB0E0005A1B2C3D4E5F60005 /* PhpSwitcherCore */,
 				DB0E0008A1B2C3D4E5F60008 /* DumpKit */,
+				DE0C0002A1B2C3D4E5F60002 /* DeckGit */,
 				MA0E0008A1B2C3D4E5F60008 /* MockAPIKit */,
 			);
 			productName = laradeck;
@@ -187,6 +190,7 @@
 				DB0E0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "Packages/DBEngineKit" */,
 				DB0E0006A1B2C3D4E5F60006 /* XCLocalSwiftPackageReference "Packages/PhpSwitcherCore" */,
 				DB0E0009A1B2C3D4E5F60009 /* XCLocalSwiftPackageReference "Packages/DumpKit" */,
+				DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */,
 				MA0E0009A1B2C3D4E5F60009 /* XCLocalSwiftPackageReference "Packages/MockAPIKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -772,6 +776,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../DeckKit;
+		};
 		DB0E0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "Packages/DBEngineKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/DBEngineKit;
@@ -810,6 +818,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		DE0C0002A1B2C3D4E5F60002 /* DeckGit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */;
+			productName = DeckGit;
+		};
 		6CC6911AAC765987F5801FBA /* SwiftTerm */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = EB908642ECA66B190BF6D7A6 /* XCRemoteSwiftPackageReference "SwiftTerm" */;

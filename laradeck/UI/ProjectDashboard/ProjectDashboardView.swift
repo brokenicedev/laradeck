@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import DeckGit
 import PhpSwitcherCore
 
 struct ProjectDashboardView: View {
@@ -285,7 +286,9 @@ struct ProjectDashboardView: View {
             actionBar
         }
         .task(id: project.path) {
-            gitBranch = await GitRepositoryService.currentBranch(at: project.path)
+            gitBranch = LaradeckProfileStore.looksLikeGitRepo(at: project.path)
+                ? await GitService().currentRef(at: project.path)
+                : nil
         }
     }
 

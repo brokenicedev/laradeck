@@ -14,6 +14,19 @@
       file to the site too until they have updated.
     -->
     <item>
+      <title>1.2.0</title>
+      <pubDate>Wed, 02 Dec 2026 14:17:28 GMT</pubDate>
+      <sparkle:version>11</sparkle:version>
+      <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.2.0 — New app icon, part of the Deck suite.</p><p>Updates now come from GitHub Releases: Laradeck checks the latest release on github.com/brokenicedev/laradeck and downloads new versions from there.</p><p>Tools are found the way Terminal finds them: your login shell&#x27;s PATH comes first, so Laradeck runs the same node, npm, php and composer you get in Terminal (for example nvm&#x27;s Node instead of Homebrew&#x27;s). You can still set a path per tool in Settings → Commands.</p><p>Sidebar: a thin scroll bar that appears while scrolling or when the pointer is over the list, even with &quot;Show scroll bars: Always&quot; in System Settings.</p><p>Under the hood: theme, git branch and tool detection now come from DeckKit, the library shared by the Deck apps.</p>]]></description>
+      <enclosure
+        url="https://github.com/brokenicedev/laradeck/releases/download/v1.2.0/LaraDeck-1.2.0.dmg"
+        length="10893111"
+        type="application/octet-stream"
+        sparkle:edSignature="rNZ348uI2HsbjBpmLIycMN1voFUNYFiedLP1daAwU8VCE+bkZ5OXgeJ22AparT+rJ9OMXgwEmK2ARBlOn3JCAw==" />
+    </item>
+    <item>
       <title>1.1.1</title>
       <pubDate>Fri, 06 Nov 2026 18:00:00 +0000</pubDate>
       <sparkle:version>10</sparkle:version>

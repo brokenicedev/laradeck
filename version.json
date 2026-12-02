@@ -1,8 +1,8 @@
 {
-  "latest": "1.1.1",
-  "build": 10,
-  "notes": "Laradeck 1.1.1 — Processes that run an npm / pnpm / yarn / bun script now check it before starting: if the script isn't in the package.json of the working directory (or the folder doesn't exist), the process stops once with a clear message listing the available scripts, instead of retrying in a restart loop. Mock APIs: the Notes box was removed from the settings page.",
-  "direct_url": "https://laradeck.brokenice.it/downloads/LaraDeck-1.1.1.dmg",
+  "latest": "1.2.0",
+  "build": 11,
+  "notes": "Laradeck 1.2.0 — New app icon, part of the Deck suite. Updates now come from GitHub Releases: Laradeck checks the latest release on github.com/brokenicedev/laradeck and downloads new versions from there. Tools are found the way Terminal finds them: your login shell's PATH comes first, so Laradeck runs the same node, npm, php and composer you get in Terminal (for example nvm's Node instead of Homebrew's). You can still set a path per tool in Settings → Commands. Sidebar: a thin scroll bar that appears while scrolling or when the pointer is over the list, even with \"Show scroll bars: Always\" in System Settings. Under the hood: theme, git branch and tool detection now come from DeckKit, the library shared by the Deck apps.",
+  "direct_url": "https://github.com/brokenicedev/laradeck/releases/download/v1.2.0/LaraDeck-1.2.0.dmg",
   "mas_url": null,
   "min_os": "14.0"
 }

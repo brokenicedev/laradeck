@@ -1,0 +1,8 @@
+{
+  "latest": "1.1.1",
+  "build": 10,
+  "notes": "Laradeck 1.1.1 — Processes that run an npm / pnpm / yarn / bun script now check it before starting: if the script isn't in the package.json of the working directory (or the folder doesn't exist), the process stops once with a clear message listing the available scripts, instead of retrying in a restart loop. Mock APIs: the Notes box was removed from the settings page.",
+  "direct_url": "https://laradeck.brokenice.it/downloads/LaraDeck-1.1.1.dmg",
+  "mas_url": null,
+  "min_os": "14.0"
+}

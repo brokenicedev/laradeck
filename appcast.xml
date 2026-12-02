@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Laradeck</title>
+    <link>https://laradeck.brokenice.it</link>
+    <description>Laradeck direct-distribution updates</description>
+    <language>en</language>
+    <!--
+      Source file of the Sparkle feed. scripts/release-dmg.sh adds the item for each release
+      and attaches this file (and version.json) to the GitHub Release; the app reads
+        https://github.com/brokenicedev/laradeck/releases/latest/download/appcast.xml
+      New enclosures point at the DMG of the GitHub Release. Installs older than the first
+      GitHub-fed release still read https://laradeck.brokenice.it/appcast.xml: deploy this
+      file to the site too until they have updated.
+    -->
+    <item>
+      <title>1.1.1</title>
+      <pubDate>Fri, 06 Nov 2026 18:00:00 +0000</pubDate>
+      <sparkle:version>10</sparkle:version>
+      <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.1.1 — Processes that run an npm / pnpm / yarn / bun script now check it before starting: if the script isn't in the package.json of the working directory (or the folder doesn't exist), the process stops once with a clear message listing the available scripts, instead of retrying in a restart loop. Mock APIs: the Notes box was removed from the settings page.</p>]]></description>
+      <enclosure
+        url="https://laradeck.brokenice.it/downloads/LaraDeck-1.1.1.dmg"
+        length="14243833"
+        type="application/octet-stream"
+        sparkle:edSignature="17tWSyM6pMz8AgwvegYN4Tuds2SGI56xf2C4sdFonAC03UnKekTgGVTF5ERl9QtbjMV+yPfooyq9f7wHfAuYBA==" />
+    </item>
+    <item>
+      <title>1.1.0</title>
+      <pubDate>Fri, 06 Nov 2026 12:00:00 +0000</pubDate>
+      <sparkle:version>9</sparkle:version>
+      <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.1.0 — Mock APIs: run local mock API servers right from the sidebar, each on its own port. Import an OpenAPI 3 / Swagger 2 spec (JSON or YAML) or a Postman collection — examples become responses and schemas generate sample bodies — or build routes by hand. Several responses per route, picked by rules on query, headers, body, route params or cookies, in sequence or at random; templates like {{params.id}}, {{query.page}}, {{body.user.email}}, {{uuid}}, {{now}} and fake data; per-route delays, CORS, global headers. A live request log shows every call and turns unmatched requests into new routes. Start and stop mocks from the menu bar too.</p>]]></description>
+      <enclosure
+        url="https://laradeck.brokenice.it/downloads/LaraDeck-1.1.0.dmg"
+        length="14243676"
+        type="application/octet-stream"
+        sparkle:edSignature="KtzpqyIqwniT1WB0eu7HDhYj/q3WwCp5pvjAjBa3pSd4IIu2Wi2snFTWHzccg0vh0q8jpTAqFM5TQlVDfwysAw==" />
+    </item>
+    <item>
+      <title>1.0.9</title>
+      <pubDate>Fri, 06 Nov 2026 12:00:00 +0000</pubDate>
+      <sparkle:version>8</sparkle:version>
+      <sparkle:shortVersionString>1.0.9</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.0.9 — Faster Dumps tab: no more slowdowns or freezes with long histories, large dumps or bursts of messages; searching stays quick and HTML dumps (mails, custom HTML) no longer block the list. Docker disk usage in the toolbar popover: see how much space images and build cache take and how much you can reclaim, then clean them with one click (docker image prune -a / docker builder prune -a). Buttons in the Snowflake themes no longer turn blue when the window is active.</p>]]></description>
+      <enclosure
+        url="https://laradeck.brokenice.it/downloads/LaraDeck-1.0.9.dmg"
+        length="13144371"
+        type="application/octet-stream"
+        sparkle:edSignature="x8y+XPIAm4hXvZbDz3/oeoJMaRYK4YE7/sTpQDFkbBkwnm6QijOP819h1BnoZWhOioLMIKUS68Q9o/7u15+7Ag==" />
+    </item>
+    <item>
+      <title>1.0.8</title>
+      <pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
+      <sparkle:version>7</sparkle:version>
+      <sparkle:shortVersionString>1.0.8</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.0.8 — Snowflake themes: new default dark and light themes with a translucent window, softly drifting gradient blobs and frosted-glass cards, tinted by the selected project's color (Sync with OS now uses Snowflake / Snowflake Light); Keep Awake: a new toolbar control that keeps the display from sleeping for 15 min, 30 min, 1 h, 2 h, a custom time or until turned off.</p>]]></description>
+      <enclosure
+        url="https://laradeck.brokenice.it/downloads/LaraDeck-1.0.8.dmg"
+        length="13021871"
+        type="application/octet-stream"
+        sparkle:edSignature="3jyYeKhMnhfZPpnjeCRNdOjMVMNCxIfxvhuLaCFVb7j/ze1CVuNxHAZfCjxE1hHn3lbFGsy7tocVi1rktgqxCg==" />
+    </item>
+    <item>
+      <title>1.0.7</title>
+      <pubDate>Tue, 27 Oct 2026 12:00:00 +0000</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>1.0.7</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.0.7 — Dumps: a built-in viewer for ray() and ds() calls, sorted by project (Sail included), with a bug badge in the sidebar and a detachable window with a project switcher; five app-wide themes (Midnight, Daylight, Hackerman, Artisan, Vishal) with Sync with OS; a reorganized project header with Laravel, PHP and Node versions up front and an Info popover for the Laravel configuration; iTerm now opens in the project folder; window titles read “Laradeck — Project”.</p>]]></description>
+      <enclosure
+        url="https://laradeck.brokenice.it/downloads/LaraDeck-1.0.7.dmg"
+        length="12892489"
+        type="application/octet-stream"
+        sparkle:edSignature="u9/6ERWESY/JAvijEktxOGbSzhFixtdxpRBoE5x9hJ2e/p5zMRGUYd2ALA1vpjrg0Exq0rI+U19DfxA8COIaBQ==" />
+    </item>
+    <item>
+      <title>1.0.6</title>
+      <pubDate>Wed, 21 Oct 2026 12:00:00 +0000</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>1.0.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.0.6 — Local databases: run PostgreSQL, MySQL and Redis from Homebrew, linked to each project's .env and started by Start All, with optional network sharing so colleagues on the LAN can connect with a dedicated user and password; PHP: switch the Homebrew PHP version, manage extensions, php.ini limits, Xdebug and Valet sites, with a warning when composer.json needs another version; Node version management with per-project requirements; general background services; and database containers from Docker/Sail projects.</p>]]></description>
+      <enclosure
+        url="https://laradeck.brokenice.it/downloads/LaraDeck-1.0.6.dmg"
+        length="12234454"
+        type="application/octet-stream"
+        sparkle:edSignature="FhAvZYzZkMvEA8aP4A3ndYCSYeaH/NXUVlj3T/3k9G7Rgf3rICXDYry5X2Hd7Xm64LKQTOzA4c1JajPt0cwSBw==" />
+    </item>
+    <item>
+      <title>1.0.5</title>
+      <pubDate>Fri, 04 Sep 2026 12:00:00 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>1.0.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.0.5 — Collapsible, drag-and-reorderable sidebar project groups with a live indicator for processes still running outside Start All; Restart/Stop for individual processes and Sail/Docker containers; opt-in Sail/Compose logs instead of auto-opening; a redesigned Custom Process picker with search; uniform reorder/attach support across every process group; and fixes for Start All sweeping up custom groups it shouldn't, Stop All missing running processes, and long command logs not scrolling to the end.</p>]]></description>
+      <enclosure
+        url="https://laradeck.brokenice.it/downloads/LaraDeck-1.0.5.dmg"
+        length="10609440"
+        type="application/octet-stream"
+        sparkle:edSignature="qUF8sq5jPiNv71ClyX2FI531zGKn8atXhcj9o4wroPE3Cn4zVOMjEjhHNjzV1CGtEQKTETTRHennlYjwSLMhCg==" />
+    </item>
+    <item>
+      <title>1.0.4</title>
+      <pubDate>Tue, 01 Sep 2026 15:45:00 +0000</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.0.4 — Interactive in-app terminal for flagged commands (type into Logs, auto-open on play), Interactive Command UI, menu bar Quit, port/color picker fixes, and safer unattended Start All.</p>]]></description>
+      <enclosure
+        url="https://laradeck.brokenice.it/downloads/LaraDeck-1.0.4.dmg"
+        length="10471184"
+        type="application/octet-stream"
+        sparkle:edSignature="T5bLNXKcUrNM6GuRCJypfBik75h3/SAGTj2GKCRKHSBDGR1tq3KSbmM48OI57PCdxLmhqqFSJXUZg+NRn73TAQ==" />
+    </item>
+    <item>
+      <title>1.0.3</title>
+      <pubDate>Tue, 01 Sep 2026 14:35:28 +0000</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>1.0.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Laradeck 1.0.3 — Start All same-level burst with nested pauses, Folder Watch nested runs for Other/long-running children, Sail port checks only for ports in compose, and clearer Share .env receive/deliver UX.</p>]]></description>
+      <enclosure
+        url="https://laradeck.brokenice.it/downloads/LaraDeck-1.0.3.dmg"
+        length="10422795"
+        type="application/octet-stream"
+        sparkle:edSignature="iK4tt3V7YgvLtiIqg6bkivQX9sPgkX5ijjBSUrPDrG42X5Ad6XGxmBY3nF3WCk++HszsH/zR5uadnIxkc+XhDg==" />
+    </item>
+  </channel>
+</rss>

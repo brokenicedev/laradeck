@@ -13,14 +13,14 @@ nonisolated enum AppLinks {
     static let githubReadme = URL(string: "https://github.com/brokenicedev/laradeck#readme")!
     static let githubReleases = URL(string: "https://github.com/brokenicedev/laradeck/releases")!
 
-    /// Soft update feed — hosted on the Laradeck site (not GitHub).
-    /// Source file: `website/version.json` → https://laradeck.brokenice.it/version.json
-    static let versionFeed = URL(string: "https://laradeck.brokenice.it/version.json")!
+    /// Soft update feed — the `version.json` attached to the latest GitHub Release.
+    /// Source file: `version.json` (repository root), uploaded by `scripts/release-dmg.sh`.
+    static let versionFeed = URL(string: "https://github.com/brokenicedev/laradeck/releases/latest/download/version.json")!
 
-    /// Sparkle appcast — same host as the soft feed.
-    /// Source file: `website/appcast.xml` → https://laradeck.brokenice.it/appcast.xml
-    /// Enclosure URLs point at GitHub Release zip assets.
-    static let sparkleAppcast = URL(string: "https://laradeck.brokenice.it/appcast.xml")!
+    /// Sparkle appcast — the `appcast.xml` attached to the latest GitHub Release
+    /// (must match `SUFeedURL` in Info.plist). Source file: `appcast.xml` (repository root).
+    /// Enclosure URLs point at the DMG of the same GitHub Release.
+    static let sparkleAppcast = URL(string: "https://github.com/brokenicedev/laradeck/releases/latest/download/appcast.xml")!
 
     /// Set once the Mac App Store listing exists (also mirrored in `version.json` → `mas_url`).
     static let macAppStorePage: URL? = nil

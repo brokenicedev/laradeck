@@ -2,9 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Merged with GENERATE_INFOPLIST_FILE — Sparkle keys for Developer ID builds only. -->
+	<!-- Merged with GENERATE_INFOPLIST_FILE — Sparkle keys for Developer ID builds only.
+	     The feed is the appcast.xml attached to the latest GitHub Release (scripts/release-dmg.sh). -->
 	<key>SUFeedURL</key>
-	<string>https://laradeck.brokenice.it/appcast.xml</string>
+	<string>https://github.com/brokenicedev/laradeck/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>7rJb4D8aoKN22+5xqajoU0rBKBUnRqL71zYPgcgoyPQ=</string>
 	<key>SUEnableAutomaticChecks</key>

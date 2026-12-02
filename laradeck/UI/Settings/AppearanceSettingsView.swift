@@ -1,15 +1,16 @@
 import SwiftUI
+import DeckDesign
 
 /// Settings → Appearance: pick the app-wide theme, or follow the OS (Snowflake / Snowflake Light).
 struct AppearanceSettingsView: View {
     var body: some View {
-        @Bindable var store = ThemeStore.shared
+        @Bindable var store = DeckThemeStore.shared
 
         Form {
             Section {
                 Toggle("Sync with OS", isOn: $store.syncWithSystem)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
-                    ForEach(AppTheme.all) { theme in
+                    ForEach(DeckTheme.all) { theme in
                         ThemeCard(theme: theme, selected: store.theme.name == theme.name)
                             .onTapGesture { store.select(theme) }
                             .accessibilityAddTraits(.isButton)
@@ -32,7 +33,7 @@ struct AppearanceSettingsView: View {
 
 /// Small preview drawn from the theme's own colors.
 private struct ThemeCard: View {
-    let theme: AppTheme
+    let theme: DeckTheme
     let selected: Bool
 
     var body: some View {

@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import DeckDesign
 
 /// Warns before Compose Up / Start All when host ports are already taken.
 struct PortConflictSheet: View {
@@ -64,7 +65,7 @@ struct PortConflictSheet: View {
                 }
             }
             .padding(.horizontal, 12)
-            .laradeckCard(cornerRadius: 8)
+            .deckCard(cornerRadius: 8)
 
             if !report.suggestedEnvSnippet.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
@@ -89,7 +90,7 @@ struct PortConflictSheet: View {
                     } label: {
                         Label(didCopy ? "Copied" : "Copy to Clipboard", systemImage: didCopy ? "checkmark" : "doc.on.doc")
                     }
-                    .buttonStyle(.laradeckOutline)
+                    .buttonStyle(.deckOutline)
                 }
             }
 
@@ -98,7 +99,7 @@ struct PortConflictSheet: View {
                 Button("Cancel", role: .cancel, action: onCancel)
                     .keyboardShortcut(.cancelAction)
                 Button(continueTitle, action: onContinue)
-                    .buttonStyle(.laradeckOutline(accent: .orange))
+                    .buttonStyle(.deckOutline(accent: .orange))
                     .keyboardShortcut(.defaultAction)
             }
         }

@@ -1,6 +1,7 @@
 import AppKit
 import DumpKit
 import SwiftUI
+import DeckDesign
 
 /// A project's dump stream. Shown in place of the dashboard (`onDone` returns to it) or in its
 /// own window (`isDetached`), where "Reattach" brings it back into the main window.
@@ -17,7 +18,7 @@ struct DumpsView: View {
 
     var body: some View {
         let session = service.session(for: target)
-        let theme = ThemeStore.shared.theme
+        let theme = DeckThemeStore.shared.theme
         let items = session.visibleItems(groupDuplicates: service.groupDuplicates)
 
         VStack(spacing: 0) {
@@ -133,8 +134,8 @@ struct DetachedDumpsWindow: View {
                     }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
-                    .background(ThemeStore.shared.theme.header.opacity(0.6))
-                    Rectangle().fill(ThemeStore.shared.theme.border).frame(height: 1)
+                    .background(DeckThemeStore.shared.theme.header.opacity(0.6))
+                    Rectangle().fill(DeckThemeStore.shared.theme.border).frame(height: 1)
                     DumpsWindowEmptyPage(hasProjects: !service.pickerTargets.isEmpty)
                 }
                 .background { ThemeBackground() }
@@ -253,7 +254,7 @@ private struct DumpsHeaderBar: View {
                 } label: {
                     Label("Unassigned (\(service.unassignedCount))", systemImage: "tray")
                 }
-                .buttonStyle(.laradeckOutline(compact: true))
+                .buttonStyle(.deckOutline(compact: true))
                 .help("Dumps that didn't match any project")
             }
 
@@ -262,7 +263,7 @@ private struct DumpsHeaderBar: View {
             } label: {
                 Image(systemName: session.store.isPaused ? "play.fill" : "pause.fill")
             }
-            .buttonStyle(.laradeckOutline(compact: true))
+            .buttonStyle(.deckOutline(compact: true))
             .help(session.store.isPaused ? "Resume" : "Pause")
 
             Button {
@@ -270,7 +271,7 @@ private struct DumpsHeaderBar: View {
             } label: {
                 Image(systemName: "trash")
             }
-            .buttonStyle(.laradeckOutline(accent: .red, compact: true))
+            .buttonStyle(.deckOutline(accent: .red, compact: true))
             .keyboardShortcut("k", modifiers: .command)
             .help("Clear messages (⌘K)")
 
@@ -279,20 +280,20 @@ private struct DumpsHeaderBar: View {
                     Button(action: onReattach) {
                         Label("Reattach", systemImage: "rectangle.portrait.and.arrow.forward")
                     }
-                    .buttonStyle(.laradeckOutline(compact: true))
+                    .buttonStyle(.deckOutline(compact: true))
                     .help("Move back into the project dashboard")
                 } else {
                     Button(action: onDetach) {
                         Label("Detach", systemImage: "rectangle.portrait.and.arrow.right")
                     }
-                    .buttonStyle(.laradeckOutline(compact: true))
+                    .buttonStyle(.deckOutline(compact: true))
                     .help("Open in a separate window")
                 }
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
-        .background(ThemeStore.shared.theme.header.opacity(0.6))
+        .background(DeckThemeStore.shared.theme.header.opacity(0.6))
     }
 
     private var screensMenu: some View {

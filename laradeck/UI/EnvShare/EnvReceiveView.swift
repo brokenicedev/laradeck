@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 /// Browse LAN peers, enter PIN, then hand off the received `.env` to the main window for apply/merge.
 struct EnvReceiveView: View {

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import DeckDesign
 
 @main
 struct laradeckApp: App {

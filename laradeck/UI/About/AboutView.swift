@@ -209,7 +209,7 @@ private struct AboutActionButton: View {
                     .buttonStyle(.borderedProminent)
             } else {
                 Button(action.title) { AppLinks.open(action.url) }
-                    .buttonStyle(.laradeckOutline)
+                    .buttonStyle(.deckOutline)
             }
         }
         .controlSize(.small)
@@ -259,4 +259,5 @@ private struct FlowLayout: Layout {
 
 #if os(macOS)
 import AppKit
+import DeckDesign
 #endif

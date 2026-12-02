@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import DeckDesign
 
 /// Runs once per project being added — basics, Laravel core processes, then optional scripts
 /// from package.json / composer.json (with an "Other commands" group excluded from Start All).
@@ -285,7 +286,7 @@ struct ProjectWizardView: View {
                         }
                     }
                 }
-                .laradeckCard(cornerRadius: 10)
+                .deckCard(cornerRadius: 10)
             }
         }
     }
@@ -306,7 +307,7 @@ struct ProjectWizardView: View {
                     }
                 }
             }
-            .laradeckCard(cornerRadius: 10)
+            .deckCard(cornerRadius: 10)
         }
     }
 
@@ -354,7 +355,7 @@ struct ProjectWizardView: View {
                 }
             }
         }
-        .laradeckCard(cornerRadius: 10)
+        .deckCard(cornerRadius: 10)
     }
 
     private func coreProcessRow(_ definition: Binding<ProcessDefinition>) -> some View {

@@ -1,5 +1,6 @@
 import DBEngineKit
 import SwiftUI
+import DeckDesign
 
 /// Dashboard card for a native project: the local database servers its `.env` points at,
 /// whether Laradeck runs them, and a shortcut to create the missing ones.
@@ -31,7 +32,7 @@ struct ProjectDatabasesView: View {
                     }
                 }
             }
-            .laradeckCard()
+            .deckCard()
         }
         .sheet(item: $creating) { requirement in
             NewDatabaseSheet(initialKind: requirement.kind, initialPort: requirement.port)
@@ -74,18 +75,18 @@ struct ProjectDatabasesView: View {
                 Button(row.status == .stopped ? "Start" : "Stop") {
                     databases.toggle(row)
                 }
-                .buttonStyle(.laradeckOutline(compact: true))
+                .buttonStyle(.deckOutline(compact: true))
                 .disabled(databases.busy.contains(row.id))
                 Button {
                     appState.selectedDatabaseId = row.id
                 } label: {
                     Image(systemName: "chevron.right")
                 }
-                .buttonStyle(.laradeckIcon())
+                .buttonStyle(.deckIcon())
                 .help("Show \(row.service.name)")
             } else {
                 Button("Create…") { creating = requirement }
-                    .buttonStyle(.laradeckOutline(compact: true))
+                    .buttonStyle(.deckOutline(compact: true))
             }
         }
         .padding(.horizontal, 12)

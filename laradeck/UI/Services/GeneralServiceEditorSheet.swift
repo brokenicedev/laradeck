@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
+import DeckDesign
 
 /// Add a general service from YAML (typed, pasted, chosen or dropped), or edit an existing one.
 struct GeneralServiceEditorSheet: View {
@@ -58,10 +59,10 @@ struct GeneralServiceEditorSheet: View {
                 }
             }
             .frame(minHeight: 260)
-            .laradeckCard()
+            .deckCard()
             .overlay {
                 if isDropTargeted {
-                    RoundedRectangle(cornerRadius: LaradeckTheme.cardCornerRadius)
+                    RoundedRectangle(cornerRadius: DeckStyle.cardCornerRadius)
                         .strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
                 }
             }

@@ -1,9 +1,10 @@
 import AppKit
 import DumpKit
 import SwiftUI
+import DeckDesign
 
 enum DumpPalette {
-    static var theme: AppTheme { ThemeStore.shared.theme }
+    static var theme: DeckTheme { DeckThemeStore.shared.theme }
 
     static var num: Color { theme.dumpNumber }
     static var const: Color { theme.dumpMeta }

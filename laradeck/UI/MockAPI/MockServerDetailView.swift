@@ -1,6 +1,7 @@
 import AppKit
 import MockAPIKit
 import SwiftUI
+import DeckDesign
 
 /// Detail page of a mock API server: routes, request log and settings.
 struct MockServerDetailView: View {
@@ -70,7 +71,7 @@ struct MockServerDetailView: View {
                 MockServerSettingsView(server: binding)
             }
         }
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .laradeckTitle(server.name)
         .detailCloseButton(help: "Close mock API") { appState.selectedMockServerId = nil }
         .confirmationDialog("Delete “\(server.name)”?", isPresented: $confirmingDelete) {
@@ -126,7 +127,7 @@ struct MockServerDetailView: View {
             } label: {
                 Label(running ? "Stop" : "Start", systemImage: running ? "stop.fill" : "play.fill")
             }
-            .buttonStyle(.laradeckOutline(accent: running ? .red : .green))
+            .buttonStyle(.deckOutline(accent: running ? .red : .green))
 
             Menu {
                 MockServerMenuItems(server: server, onDelete: { confirmingDelete = true })
@@ -198,7 +199,7 @@ struct MockServerSettingsView: View {
                     }
                 }
                 .padding(14)
-                .laradeckCard()
+                .deckCard()
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Headers on every response").font(.headline)
@@ -208,7 +209,7 @@ struct MockServerSettingsView: View {
                     HeaderListEditor(headers: $server.headers)
                 }
                 .padding(14)
-                .laradeckCard()
+                .deckCard()
 
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Project").font(.headline)
@@ -241,7 +242,7 @@ struct MockServerSettingsView: View {
                     }
                 }
                 .padding(14)
-                .laradeckCard()
+                .deckCard()
             }
             .padding(20)
             .frame(maxWidth: 760, alignment: .leading)

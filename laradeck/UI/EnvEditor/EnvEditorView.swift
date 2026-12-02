@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import DeckDesign
 
 /// In-app replacement for opening `.env` in a text editor: a proper table, with masked secrets
 /// and file import/export.
@@ -40,7 +41,7 @@ struct EnvEditorView: View {
                 }
                 .width(28)
             }
-            .laradeckCard(cornerRadius: 8)
+            .deckCard(cornerRadius: 8)
 
             HStack {
                 Button {
@@ -48,31 +49,31 @@ struct EnvEditorView: View {
                 } label: {
                     Label("Add Variable", systemImage: "plus")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 Button {
                     importFromFile()
                 } label: {
                     Label("Import…", systemImage: "square.and.arrow.down")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 Button {
                     exportToFile()
                 } label: {
                     Label("Export…", systemImage: "square.and.arrow.up")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 Button {
                     showingShare = true
                 } label: {
                     Label("Share on LAN…", systemImage: "wifi")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 Button {
                     showingReceive = true
                 } label: {
                     Label("Receive…", systemImage: "arrow.down.circle")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 Spacer()
                 Button("Cancel") { onDone() }
                 Button {
@@ -86,7 +87,7 @@ struct EnvEditorView: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .laradeckTitle("\(project.name) — .env")
         .toolbar {
             ToolbarItem(placement: .navigation) {

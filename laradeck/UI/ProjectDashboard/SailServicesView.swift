@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 struct SailServicesView: View {
     @Environment(AppState.self) private var appState
@@ -74,7 +75,7 @@ struct SailServicesView: View {
                     } label: {
                         Label(downButtonTitle, systemImage: "stop")
                     }
-                    .buttonStyle(.laradeckOutline(accent: .red))
+                    .buttonStyle(.deckOutline(accent: .red))
                     .disabled(isBusy || !dockerRunning)
                 } else {
                     Button {
@@ -82,7 +83,7 @@ struct SailServicesView: View {
                     } label: {
                         Label(upButtonTitle, systemImage: "play")
                     }
-                    .buttonStyle(.laradeckOutline(accent: .green))
+                    .buttonStyle(.deckOutline(accent: .green))
                     .disabled(isBusy || !dockerRunning)
                     .help(dockerRunning ? "Start containers" : DockerManager.daemonUnavailableMessage)
                 }
@@ -91,7 +92,7 @@ struct SailServicesView: View {
                 } label: {
                     Label("Refresh", systemImage: "arrow.clockwise")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 .disabled(isBusy)
 
                 Button {
@@ -99,7 +100,7 @@ struct SailServicesView: View {
                 } label: {
                     Label("Logs", systemImage: TerminalLauncher.logsIconSystemName)
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
 
                 if showingComposeOutput {
                     Button {
@@ -107,7 +108,7 @@ struct SailServicesView: View {
                     } label: {
                         Label("Clear", systemImage: "trash")
                     }
-                    .buttonStyle(.laradeckOutline)
+                    .buttonStyle(.deckOutline)
                     .disabled(isBusy || composeOutputBuffer.terminalData.isEmpty)
                 }
             }
@@ -170,7 +171,7 @@ struct SailServicesView: View {
                         }
                     }
                 }
-                .laradeckCard(cornerRadius: 8)
+                .deckCard(cornerRadius: 8)
             }
         }
         .task(id: project.id) { await refresh() }

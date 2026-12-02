@@ -1,6 +1,7 @@
 import SwiftUI
 import AppKit
 import UserNotifications
+import DeckDesign
 
 struct SettingsView: View {
     @Environment(AppState.self) private var appState
@@ -88,7 +89,7 @@ struct SettingsView: View {
             } label: {
                 Label("Check for Updates…", systemImage: "arrow.triangle.2.circlepath")
             }
-            .buttonStyle(.laradeckOutline)
+            .buttonStyle(.deckOutline)
             .disabled({
                 if case .checking = versionCheck.status { return true }
                 return false
@@ -136,7 +137,7 @@ struct SettingsView: View {
                     } label: {
                         Label("Skip This Version", systemImage: "forward")
                     }
-                    .buttonStyle(.laradeckOutline)
+                    .buttonStyle(.deckOutline)
                     .controlSize(.small)
                 }
             }
@@ -175,7 +176,7 @@ struct SettingsView: View {
                 } label: {
                     Label("Open Notification Settings", systemImage: "bell.badge")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 .controlSize(.small)
             }
         case .notDetermined:

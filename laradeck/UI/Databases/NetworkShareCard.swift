@@ -1,5 +1,6 @@
 import DBEngineKit
 import SwiftUI
+import DeckDesign
 
 /// "Share on network" switch for a local database, plus what colleagues need to connect.
 struct NetworkShareCard: View {
@@ -62,7 +63,7 @@ struct NetworkShareCard: View {
                 .padding(.vertical, 9)
             }
         }
-        .laradeckCard()
+        .deckCard()
         .task(id: service.isShared) { refreshHosts() }
     }
 
@@ -115,7 +116,7 @@ struct NetworkShareCard: View {
             } label: {
                 Image(systemName: showingPassword ? "eye.slash" : "eye")
             }
-            .buttonStyle(.laradeckIcon())
+            .buttonStyle(.deckIcon())
             .help(showingPassword ? "Hide password" : "Show password")
             copyButton(password)
         }
@@ -129,7 +130,7 @@ struct NetworkShareCard: View {
         } label: {
             Image(systemName: "doc.on.doc")
         }
-        .buttonStyle(.laradeckIcon())
+        .buttonStyle(.deckIcon())
         .help("Copy")
     }
 }

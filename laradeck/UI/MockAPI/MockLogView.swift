@@ -1,5 +1,6 @@
 import MockAPIKit
 import SwiftUI
+import DeckDesign
 
 /// Requests a mock server received, newest first, with request/response details.
 struct MockLogView: View {
@@ -122,7 +123,7 @@ struct MockLogView: View {
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(10)
-                .laradeckCard()
+                .deckCard()
         }
     }
 

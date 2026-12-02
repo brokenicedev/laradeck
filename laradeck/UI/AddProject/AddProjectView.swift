@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import DeckDesign
 
 /// Scans a folder for Laravel projects, then adds them one at a time — each pick opens
 /// `ProjectWizardView` rather than bulk-importing with silently auto-guessed settings.
@@ -33,7 +34,7 @@ struct AddProjectView: View {
                 } label: {
                     Label("Choose…", systemImage: "folder")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
             }
 
             Group {
@@ -77,7 +78,7 @@ struct AddProjectView: View {
                 } label: {
                     Label("Add Folder…", systemImage: "plus")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 Spacer()
                 Button {
                     Task { await scan() }

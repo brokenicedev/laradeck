@@ -1,5 +1,6 @@
 import DumpKit
 import SwiftUI
+import DeckDesign
 
 /// Label for the Dumps button, with the unread count as an inline pill.
 struct DumpsButtonLabel: View {
@@ -48,10 +49,10 @@ struct ProjectDumpsSummary: View {
                 }
                 Spacer()
                 Button("Open", action: onOpen)
-                    .buttonStyle(.laradeckOutline)
+                    .buttonStyle(.deckOutline)
             }
             .padding(14)
-            .laradeckCard()
+            .deckCard()
         }
     }
 

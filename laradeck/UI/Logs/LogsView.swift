@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 /// Full-screen log viewer (replaces the dashboard in place, same pattern as `EnvEditorView`) — one
 /// real terminal per source, Laravel log included, so everything looks and behaves the same way.
@@ -96,7 +97,7 @@ struct LogsView: View {
                 } label: {
                     Label("Clear", systemImage: "trash")
                 }
-                .buttonStyle(.laradeckOutline(accent: .red))
+                .buttonStyle(.deckOutline(accent: .red))
                 .fixedSize(horizontal: true, vertical: false)
                 .layoutPriority(1)
             }
@@ -149,7 +150,7 @@ struct LogsView: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .laradeckTitle("\(project.name) — Logs")
         .toolbar {
             ToolbarItem(placement: .navigation) {

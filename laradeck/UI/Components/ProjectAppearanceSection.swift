@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 /// Logo style, custom image and initials background color — shared by import wizard and edit sheet.
 struct ProjectAppearanceSection: View {
@@ -56,7 +57,7 @@ struct ProjectAppearanceSection: View {
                 }
             }
             .padding(16)
-            .laradeckCard(cornerRadius: 10)
+            .deckCard(cornerRadius: 10)
         }
     }
 }

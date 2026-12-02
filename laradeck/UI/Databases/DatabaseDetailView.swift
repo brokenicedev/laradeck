@@ -1,5 +1,6 @@
 import DBEngineKit
 import SwiftUI
+import DeckDesign
 
 /// Same actions everywhere a database appears (sidebar, overview, detail).
 struct DatabaseMenuItems: View {
@@ -113,7 +114,7 @@ struct DatabaseDetailView: View {
                 LogTextView(text: cleared.visible(logTail))
             }
         }
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .laradeckTitle(service.name)
         .detailCloseButton(help: "Close database") { appState.selectedDatabaseId = nil }
         .databaseDeleteConfirmation(service, isPresented: $confirmingDelete) {
@@ -169,7 +170,7 @@ struct DatabaseDetailView: View {
                 } label: {
                     Label("TablePlus", systemImage: "tablecells")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
             }
 
             Button {
@@ -177,7 +178,7 @@ struct DatabaseDetailView: View {
             } label: {
                 Label(service.kind.clientName, systemImage: "terminal")
             }
-            .buttonStyle(.laradeckOutline)
+            .buttonStyle(.deckOutline)
 
             Button {
                 databases.toggle(row)
@@ -185,7 +186,7 @@ struct DatabaseDetailView: View {
                 Label(row.status == .stopped ? "Start" : "Stop",
                       systemImage: row.status == .stopped ? "play.fill" : "stop.fill")
             }
-            .buttonStyle(.laradeckOutline(accent: row.status == .stopped ? .green : .red))
+            .buttonStyle(.deckOutline(accent: row.status == .stopped ? .green : .red))
             .disabled(isBusy)
 
             Menu {
@@ -248,7 +249,7 @@ struct DatabaseDetailView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 7)
         }
-        .laradeckCard()
+        .deckCard()
     }
 
     private func infoRow(_ label: String, _ value: String, copy: String? = nil) -> some View {
@@ -269,7 +270,7 @@ struct DatabaseDetailView: View {
                 } label: {
                     Image(systemName: "doc.on.doc")
                 }
-                .buttonStyle(.laradeckIcon())
+                .buttonStyle(.deckIcon())
                 .help("Copy connection URL")
             }
         }
@@ -304,7 +305,7 @@ struct DatabaseDetailView: View {
                         } label: {
                             Image(systemName: "chevron.right")
                         }
-                        .buttonStyle(.laradeckIcon())
+                        .buttonStyle(.deckIcon())
                         .help("Open \(project.name)")
                     }
                     .padding(.horizontal, 14)
@@ -314,7 +315,7 @@ struct DatabaseDetailView: View {
                     }
                 }
             }
-            .laradeckCard()
+            .deckCard()
         }
     }
 
@@ -354,7 +355,7 @@ private struct ServerDatabasesCard: View {
                 }
             }
             content
-                .laradeckCard()
+                .deckCard()
         }
         .alert("New Database on \(service.name)", isPresented: $showingCreate) {
             TextField("Name", text: $newName)
@@ -416,7 +417,7 @@ private struct ServerDatabasesCard: View {
                 } label: {
                     Image(systemName: "arrow.up.forward.app")
                 }
-                .buttonStyle(.laradeckIcon())
+                .buttonStyle(.deckIcon())
                 .help("Open \(name) in TablePlus")
             }
         }

@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 /// Detail page for the sidebar's "Node" row: Node versions installed with nvm, the nvm default,
 /// and releases available from nodejs.org. Same layout as the PHP page.
@@ -26,7 +27,7 @@ struct NodeView: View {
             .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .laradeckTitle("Node")
         .detailCloseButton(help: "Close Node") { appState.showingNode = false }
         .toolbar {

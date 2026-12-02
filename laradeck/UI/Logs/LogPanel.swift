@@ -1,9 +1,10 @@
 import AppKit
 import SwiftUI
+import DeckDesign
 
 /// Colors of the docked log panel, taken from the active app theme.
 enum LogPanelStyle {
-    private static var theme: AppTheme { ThemeStore.shared.theme }
+    private static var theme: DeckTheme { DeckThemeStore.shared.theme }
     static var nsBackground: NSColor { theme.terminalBackground }
     static var nsForeground: NSColor { theme.terminalForeground }
     static var background: Color { Color(nsColor: nsBackground) }

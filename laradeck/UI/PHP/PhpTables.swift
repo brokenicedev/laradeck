@@ -1,6 +1,7 @@
 import AppKit
 import PhpSwitcherCore
 import SwiftUI
+import DeckDesign
 
 /// Height for a `Table` inside a scrolling page: fits the rows, capped so the page stays usable.
 private func tableHeight(rows: Int, rowHeight: CGFloat = 26, max: CGFloat = 520) -> CGFloat {
@@ -113,7 +114,7 @@ struct PhpExtensionsTab: View {
                             .disabled(php.busy != nil)
                     }
                     .padding(12)
-                    .laradeckCard()
+                    .deckCard()
                 } else {
                     Table(brewRows, selection: $brewSelection, sortOrder: $brewSort) {
                         TableColumn("Extension", value: \.name) { (ext: BrewExtension) in

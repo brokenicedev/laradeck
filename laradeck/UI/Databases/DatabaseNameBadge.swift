@@ -1,5 +1,6 @@
 import DBEngineKit
 import SwiftUI
+import DeckDesign
 
 /// A project's `DB_DATABASE` on a server: found, missing (with Create), or unknown while stopped.
 struct DatabaseNameBadge: View {
@@ -26,7 +27,7 @@ struct DatabaseNameBadge: View {
                     .font(.caption)
                     .foregroundStyle(.orange)
                 Button("Create") { databases.createDatabase(name, in: service) }
-                    .buttonStyle(.laradeckOutline(accent: .orange, compact: true))
+                    .buttonStyle(.deckOutline(accent: .orange, compact: true))
                     .disabled(databases.busy.contains(service.id))
             case .unknown:
                 Image(systemName: "questionmark.circle")

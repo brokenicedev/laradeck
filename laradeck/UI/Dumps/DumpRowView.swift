@@ -1,6 +1,7 @@
 import AppKit
 import DumpKit
 import SwiftUI
+import DeckDesign
 
 struct DumpRowView: View {
     @Environment(AppState.self) private var appState
@@ -10,7 +11,7 @@ struct DumpRowView: View {
     @State private var hovering = false
 
     private var service: DumpService { appState.dumpService }
-    private var theme: AppTheme { ThemeStore.shared.theme }
+    private var theme: DeckTheme { DeckThemeStore.shared.theme }
 
     private var fontSize: CGFloat {
         switch entry.size {
@@ -187,7 +188,7 @@ struct DumpRowView: View {
 
 struct DumpSeparatorRow: View {
     var body: some View {
-        let color = ThemeStore.shared.theme.separator
+        let color = DeckThemeStore.shared.theme.separator
         HStack {
             Rectangle().fill(color).frame(height: 1)
             Image(systemName: "scissors").font(.caption).foregroundStyle(color)

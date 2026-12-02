@@ -2,6 +2,7 @@ import SwiftUI
 import AppKit
 import DeckGit
 import PhpSwitcherCore
+import DeckDesign
 
 struct ProjectDashboardView: View {
     private enum Screen {
@@ -151,7 +152,7 @@ struct ProjectDashboardView: View {
                 .padding(20)
             }
         }
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .task(id: laravelInsightsRefreshToken) {
             databaseRequirements = ProjectDatabaseLink.requirements(for: project)
             if isLaravelProject {
@@ -397,10 +398,10 @@ struct ProjectDashboardView: View {
                 }
             }
         }
-        .buttonStyle(.laradeckOutline)
+        .buttonStyle(.deckOutline)
         .padding(.top, 12)
         .overlay(alignment: .top) {
-            Rectangle().fill(LaradeckTheme.cardBorder).frame(height: 1)
+            Rectangle().fill(DeckStyle.cardBorder).frame(height: 1)
         }
     }
 
@@ -512,14 +513,14 @@ struct ProjectDashboardView: View {
                             } label: {
                                 Label("Add Pause", systemImage: "clock")
                             }
-                            .buttonStyle(.laradeckOutline)
+                            .buttonStyle(.deckOutline)
                         }
                         Button {
                             customProcessDestination = section.id
                         } label: {
                             Label("Add Custom Process", systemImage: "plus")
                         }
-                        .buttonStyle(.laradeckOutline)
+                        .buttonStyle(.deckOutline)
                     }
                     ProcessListView(
                         project: project,

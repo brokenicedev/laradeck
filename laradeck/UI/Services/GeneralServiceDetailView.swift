@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import DeckDesign
 
 extension GeneralService {
     static let tint = Color(red: 0.11, green: 0.51, blue: 0.93)
@@ -82,7 +83,7 @@ struct GeneralServiceDetailView: View {
                 LogTextView(text: cleared.visible(logTail))
             }
         }
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .laradeckTitle(service.displayName)
         .detailCloseButton(help: "Close service") { appState.selectedServiceId = nil }
         .sheet(isPresented: $showingEditor) {
@@ -128,7 +129,7 @@ struct GeneralServiceDetailView: View {
                 } label: {
                     Label("Restart", systemImage: "arrow.clockwise")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 .disabled(isBusy)
             }
 
@@ -137,7 +138,7 @@ struct GeneralServiceDetailView: View {
             } label: {
                 Label(isRunning ? "Stop" : "Start", systemImage: isRunning ? "stop.fill" : "play.fill")
             }
-            .buttonStyle(.laradeckOutline(accent: isRunning ? .red : .green))
+            .buttonStyle(.deckOutline(accent: isRunning ? .red : .green))
             .disabled(isBusy || !appState.dockerManager.isDaemonRunning)
 
             Menu {
@@ -208,7 +209,7 @@ struct GeneralServiceDetailView: View {
                         } label: {
                             Image(systemName: "terminal")
                         }
-                        .buttonStyle(.laradeckIcon())
+                        .buttonStyle(.deckIcon())
                         .disabled(!container.isRunning)
                         .help("Open a shell in \(container.name)")
                     }
@@ -219,7 +220,7 @@ struct GeneralServiceDetailView: View {
                     }
                 }
             }
-            .laradeckCard()
+            .deckCard()
         }
     }
 
@@ -241,7 +242,7 @@ struct GeneralServiceDetailView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .laradeckCard()
+        .deckCard()
     }
 
     private var composeCard: some View {
@@ -257,7 +258,7 @@ struct GeneralServiceDetailView: View {
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(12)
-                .laradeckCard()
+                .deckCard()
         }
     }
 

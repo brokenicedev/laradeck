@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 /// Dropdown color control: palette swatches + optional HEX — no system `ColorPicker` / `NSColorPanel`.
 struct ProjectColorSwatchPicker: View {

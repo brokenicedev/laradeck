@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import DeckDesign
 
 /// Lets the developer override what auto-detection guessed — environment, logo, metadata, etc.
 struct EditProjectView: View {
@@ -113,14 +114,14 @@ struct EditProjectView: View {
                             } label: {
                                 Label("Choose Image…", systemImage: "photo")
                             }
-                            .buttonStyle(.laradeckOutline)
+                            .buttonStyle(.deckOutline)
                             if previewIconPath != nil {
                                 Button {
                                     removeCustomIcon()
                                 } label: {
                                     Label("Remove", systemImage: "trash")
                                 }
-                                .buttonStyle(.laradeckOutline(accent: .red))
+                                .buttonStyle(.deckOutline(accent: .red))
                             }
                         }
                         Text("PNG, JPEG, GIF, WebP, SVG, or ICO from your Mac.")
@@ -135,7 +136,7 @@ struct EditProjectView: View {
                 }
             }
             .padding(16)
-            .laradeckCard(cornerRadius: 10)
+            .deckCard(cornerRadius: 10)
         }
     }
 
@@ -197,7 +198,7 @@ struct EditProjectView: View {
                 } label: {
                     Label("Update .laradeck", systemImage: "doc.badge.gearshape")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
 
                 if LaradeckProfileStore.exists(at: project.path) {
                     Text("Found existing .laradeck in this folder.")
@@ -213,7 +214,7 @@ struct EditProjectView: View {
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .laradeckCard(cornerRadius: 10)
+            .deckCard(cornerRadius: 10)
         }
     }
 
@@ -250,7 +251,7 @@ struct EditProjectView: View {
                         Label("Refresh Info", systemImage: "arrow.clockwise")
                     }
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 .disabled(isRefreshingMetadata)
             }
             .formStyle(.grouped)

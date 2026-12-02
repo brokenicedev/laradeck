@@ -1,5 +1,6 @@
 import DBEngineKit
 import SwiftUI
+import DeckDesign
 
 extension EngineKind {
     var tint: Color {
@@ -60,7 +61,7 @@ struct DatabasesView: View {
                             }
                         }
                     }
-                    .laradeckCard()
+                    .deckCard()
                 }
 
                 Text("Servers run in the background under launchd: they keep running when you quit Laradeck and restart if they crash.")
@@ -70,7 +71,7 @@ struct DatabasesView: View {
             .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .laradeckTitle("Databases")
         .detailCloseButton(help: "Close databases") { appState.showingDatabases = false }
         .sheet(isPresented: $showingNewDatabase) {
@@ -110,11 +111,11 @@ struct DatabasesView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Button("New Database…") { showingNewDatabase = true }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
         }
         .frame(maxWidth: .infinity)
         .padding(40)
-        .laradeckCard()
+        .deckCard()
     }
 
     nonisolated static func linkedProjects(projects: [Project], services: [Service]) -> [UUID: [String]] {
@@ -181,7 +182,7 @@ private struct DatabaseRowView: View {
                 } label: {
                     Image(systemName: "tablecells")
                 }
-                .buttonStyle(.laradeckIcon())
+                .buttonStyle(.deckIcon())
                 .help("Open in TablePlus")
             }
 
@@ -190,7 +191,7 @@ private struct DatabaseRowView: View {
             } label: {
                 Image(systemName: "terminal")
             }
-            .buttonStyle(.laradeckIcon())
+            .buttonStyle(.deckIcon())
             .help("Open \(service.kind.clientName) in \(appState.preferredTerminal.displayName)")
 
             Button {
@@ -198,7 +199,7 @@ private struct DatabaseRowView: View {
             } label: {
                 Image(systemName: row.status == .stopped ? "play.fill" : "stop.fill")
             }
-            .buttonStyle(.laradeckIcon(accent: row.status == .stopped ? .green : .red))
+            .buttonStyle(.deckIcon(accent: row.status == .stopped ? .green : .red))
             .disabled(isBusy)
             .help(row.status == .stopped ? "Start" : "Stop")
 

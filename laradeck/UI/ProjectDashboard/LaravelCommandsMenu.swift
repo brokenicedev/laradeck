@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 /// The project header's ".env" and "Artisan" dropdowns.
 struct LaravelCommandsMenu: View {
@@ -112,7 +113,7 @@ struct LaravelCommandsMenu: View {
             onOpenEnv()
         }
         .menuStyle(.borderlessButton)
-        .buttonStyle(.laradeckOutline)
+        .buttonStyle(.deckOutline)
         .fixedSize()
         .help("Edit .env (click) or share it (arrow)")
     }
@@ -135,7 +136,7 @@ struct LaravelCommandsMenu: View {
             }
         }
         .menuStyle(.borderlessButton)
-        .buttonStyle(.laradeckOutline)
+        .buttonStyle(.deckOutline)
         .disabled(runningTask != nil)
         .fixedSize()
         .help(runningTask.map { "Running \($0.label)…" } ?? "Artisan commands")

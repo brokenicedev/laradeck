@@ -13,6 +13,7 @@
 		DB0E0004A1B2C3D4E5F60004 /* PhpSwitcherCore in Frameworks */ = {isa = PBXBuildFile; productRef = DB0E0005A1B2C3D4E5F60005 /* PhpSwitcherCore */; };
 		DB0E0007A1B2C3D4E5F60007 /* DumpKit in Frameworks */ = {isa = PBXBuildFile; productRef = DB0E0008A1B2C3D4E5F60008 /* DumpKit */; };
 		DE0C0001A1B2C3D4E5F60001 /* DeckGit in Frameworks */ = {isa = PBXBuildFile; productRef = DE0C0002A1B2C3D4E5F60002 /* DeckGit */; };
+		DE0C0004A1B2C3D4E5F60004 /* DeckDesign in Frameworks */ = {isa = PBXBuildFile; productRef = DE0C0005A1B2C3D4E5F60005 /* DeckDesign */; };
 		MA0E0007A1B2C3D4E5F60007 /* MockAPIKit in Frameworks */ = {isa = PBXBuildFile; productRef = MA0E0008A1B2C3D4E5F60008 /* MockAPIKit */; };
 /* End PBXBuildFile section */
 
@@ -68,6 +69,7 @@
 				DB0E0004A1B2C3D4E5F60004 /* PhpSwitcherCore in Frameworks */,
 				DB0E0007A1B2C3D4E5F60007 /* DumpKit in Frameworks */,
 				DE0C0001A1B2C3D4E5F60001 /* DeckGit in Frameworks */,
+				DE0C0004A1B2C3D4E5F60004 /* DeckDesign in Frameworks */,
 				MA0E0007A1B2C3D4E5F60007 /* MockAPIKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -127,6 +129,7 @@
 				DB0E0005A1B2C3D4E5F60005 /* PhpSwitcherCore */,
 				DB0E0008A1B2C3D4E5F60008 /* DumpKit */,
 				DE0C0002A1B2C3D4E5F60002 /* DeckGit */,
+				DE0C0005A1B2C3D4E5F60005 /* DeckDesign */,
 				MA0E0008A1B2C3D4E5F60008 /* MockAPIKit */,
 			);
 			productName = laradeck;
@@ -818,6 +821,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		DE0C0005A1B2C3D4E5F60005 /* DeckDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */;
+			productName = DeckDesign;
+		};
 		DE0C0002A1B2C3D4E5F60002 /* DeckGit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */;

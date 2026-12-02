@@ -1,6 +1,7 @@
 import AppKit
 import PhpSwitcherCore
 import SwiftUI
+import DeckDesign
 
 enum PhpPageTab: String, CaseIterable, Identifiable {
     case versions = "Versions"
@@ -58,7 +59,7 @@ struct PhpView: View {
             .padding(20)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .laradeckTitle("PHP")
         .detailCloseButton(help: "Close PHP") { appState.showingPhp = false }
         .toolbar {

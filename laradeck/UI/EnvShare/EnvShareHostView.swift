@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 /// Host UI: show PIN while advertising `.env` on the local network.
 struct EnvShareHostView: View {
@@ -40,7 +41,7 @@ struct EnvShareHostView: View {
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .laradeckCard(cornerRadius: 10)
+                .deckCard(cornerRadius: 10)
             } else if let lastError = service.lastError {
                 endedBadge(message: lastError, isError: true)
             } else {
@@ -123,6 +124,6 @@ struct EnvShareHostView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .laradeckCard(cornerRadius: 10)
+        .deckCard(cornerRadius: 10)
     }
 }

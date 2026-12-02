@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import DeckDesign
 
 /// Docker cleanup sheet, opened from the toolbar popover: shows what will be removed, asks to
 /// confirm, then follows the prune live and reports how much space it freed.
@@ -135,7 +136,7 @@ struct DockerPruneSheet: View {
                     }
                 }
                 .frame(height: 240)
-                .laradeckCard()
+                .deckCard()
             }
             HStack(spacing: 6) {
                 Text(kind.command)

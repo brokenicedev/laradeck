@@ -1,5 +1,6 @@
 import DBEngineKit
 import SwiftUI
+import DeckDesign
 
 /// Detail column for a database container in a project's Compose / Sail stack.
 struct DockerDatabaseDetailView: View {
@@ -49,7 +50,7 @@ struct DockerDatabaseDetailView: View {
                 LogTextView(text: cleared.visible(logTail))
             }
         }
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .laradeckTitle("\(database.service) · \(database.projectName)")
         .detailCloseButton(help: "Close database") { appState.selectedDockerDatabaseId = nil }
         .alert("New Database in \(database.service)", isPresented: $showingCreate) {
@@ -111,7 +112,7 @@ struct DockerDatabaseDetailView: View {
                 } label: {
                     Label("TablePlus", systemImage: "tablecells")
                 }
-                .buttonStyle(.laradeckOutline)
+                .buttonStyle(.deckOutline)
                 .disabled(!database.isRunning || database.hostPort == nil)
             }
 
@@ -122,7 +123,7 @@ struct DockerDatabaseDetailView: View {
             } label: {
                 Label("Shell", systemImage: "terminal")
             }
-            .buttonStyle(.laradeckOutline)
+            .buttonStyle(.deckOutline)
             .disabled(!database.isRunning)
 
             Button {
@@ -131,7 +132,7 @@ struct DockerDatabaseDetailView: View {
                 Label(database.isRunning ? "Stop" : "Start",
                       systemImage: database.isRunning ? "stop.fill" : "play.fill")
             }
-            .buttonStyle(.laradeckOutline(accent: database.isRunning ? .red : .green))
+            .buttonStyle(.deckOutline(accent: database.isRunning ? .red : .green))
             .disabled(!docker.isDaemonRunning || docker.isBusy(database.projectId))
         }
     }
@@ -169,7 +170,7 @@ struct DockerDatabaseDetailView: View {
                 passwordRow(password)
             }
         }
-        .laradeckCard()
+        .deckCard()
     }
 
     private func label(_ text: String) -> some View {
@@ -205,7 +206,7 @@ struct DockerDatabaseDetailView: View {
                 } label: {
                     Image(systemName: revealPassword ? "eye.slash" : "eye")
                 }
-                .buttonStyle(.laradeckIcon())
+                .buttonStyle(.deckIcon())
                 .help(revealPassword ? "Hide" : "Show")
                 Button {
                     NSPasteboard.general.clearContents()
@@ -213,7 +214,7 @@ struct DockerDatabaseDetailView: View {
                 } label: {
                     Image(systemName: "doc.on.doc")
                 }
-                .buttonStyle(.laradeckIcon())
+                .buttonStyle(.deckIcon())
                 .help("Copy password")
             } else {
                 Text("(empty)").foregroundStyle(.secondary)
@@ -251,7 +252,7 @@ struct DockerDatabaseDetailView: View {
                         .padding(14)
                 }
             }
-            .laradeckCard()
+            .deckCard()
         }
     }
 
@@ -271,7 +272,7 @@ struct DockerDatabaseDetailView: View {
                         .foregroundStyle(.orange)
                     Spacer()
                     Button("Create") { create(wanted) }
-                        .buttonStyle(.laradeckOutline(accent: .orange, compact: true))
+                        .buttonStyle(.deckOutline(accent: .orange, compact: true))
                         .disabled(working)
                 }
                 .padding(.horizontal, 14)

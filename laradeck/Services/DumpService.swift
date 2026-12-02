@@ -2,6 +2,7 @@ import AppKit
 import DumpKit
 import Observation
 import SwiftUI
+import DeckDesign
 
 /// Where a dump lands: a project's own stream, or the bucket for dumps no project claims.
 enum DumpTarget: Hashable, Codable {
@@ -169,7 +170,7 @@ final class DumpService {
             storeFor: { [unowned self] hint in self.session(for: self.target(for: hint)).store },
             allStores: { [unowned self] in self.sessions.values.map(\.store) }
         )
-        router.themeProvider = { ThemeStore.shared.theme.isDark ? "dark" : "light" }
+        router.themeProvider = { DeckThemeStore.shared.theme.isDark ? "dark" : "light" }
         server = HTTPServer { [router] request in
             await MainActor.run { router!.handle(request) }
         }

@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 /// Key-by-key merge UI after choosing Merge on the receive action sheet.
 struct EnvReceiveReviewView: View {
@@ -58,7 +59,7 @@ struct EnvReceiveReviewView: View {
             .padding(.vertical, 16)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(LaradeckTheme.pageBackground)
+        .background(DeckStyle.pageBackground)
         .onAppear {
             let local = EnvFileIO.read(at: payload.projectPath).map(EnvFileCodec.parse) ?? []
             let incoming = EnvFileCodec.parse(payload.incomingContents)
@@ -97,7 +98,7 @@ struct EnvReceiveReviewView: View {
                     }
                 }
             }
-            .buttonStyle(.laradeckOutline)
+            .buttonStyle(.deckOutline)
             Button("Keep all local") {
                 for index in rows.indices where rows[index].kind != .identical {
                     if rows[index].localValue != nil {
@@ -107,7 +108,7 @@ struct EnvReceiveReviewView: View {
                     }
                 }
             }
-            .buttonStyle(.laradeckOutline)
+            .buttonStyle(.deckOutline)
             Toggle("Show unchanged", isOn: $showUnchanged)
             Spacer()
         }
@@ -120,7 +121,7 @@ struct EnvReceiveReviewView: View {
                 mergeRow(row)
                     .padding(12)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .laradeckCard(cornerRadius: 10)
+                    .deckCard(cornerRadius: 10)
             }
         }
     }

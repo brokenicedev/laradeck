@@ -1,6 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 import AppKit
+import DeckDesign
 
 struct ProcessListView: View {
     @Environment(AppState.self) private var appState
@@ -50,7 +51,7 @@ struct ProcessListView: View {
                 staticList
             }
         }
-        .laradeckCard(cornerRadius: 8)
+        .deckCard(cornerRadius: 8)
     }
 
     private var staticList: some View {
@@ -886,13 +887,13 @@ private struct ProcessRowView: View {
             Button { onOpenLogs(definition.name) } label: {
                 Image(systemName: definition.isInteractiveCommand ? "keyboard" : TerminalLauncher.logsIconSystemName)
             }
-            .buttonStyle(.laradeckIcon(accent: definition.isInteractiveCommand ? InteractiveCommandBadge.tint : .secondary))
+            .buttonStyle(.deckIcon(accent: definition.isInteractiveCommand ? InteractiveCommandBadge.tint : .secondary))
             .help(definition.isInteractiveCommand ? "Interactive Logs" : "View Logs")
 
             Button { showingRemoveConfirmation = true } label: {
                 Image(systemName: "trash")
             }
-            .buttonStyle(.laradeckIcon())
+            .buttonStyle(.deckIcon())
             .help("Remove Process")
         }
         .padding(.vertical, 11)
@@ -1000,7 +1001,7 @@ private struct ProcessRowView: View {
                     Label("Run", systemImage: "play")
                         .labelStyle(.titleAndIcon)
                 }
-                .buttonStyle(.laradeckOutline(compact: true))
+                .buttonStyle(.deckOutline(compact: true))
                 .disabled(dockerBlocksStart)
                 .help(startHelp)
             } else {
@@ -1009,7 +1010,7 @@ private struct ProcessRowView: View {
                 } label: {
                     Image(systemName: "play")
                 }
-                .buttonStyle(.laradeckIcon(accent: definition.type == .folderWatch ? .blue : .green))
+                .buttonStyle(.deckIcon(accent: definition.type == .folderWatch ? .blue : .green))
                 .disabled(dockerBlocksStart)
                 .help(startHelp)
             }
@@ -1017,12 +1018,12 @@ private struct ProcessRowView: View {
             Button { appState.processManager.restart(definition, in: project) } label: {
                 Image(systemName: "arrow.clockwise")
             }
-            .buttonStyle(.laradeckIcon())
+            .buttonStyle(.deckIcon())
             .help("Restart")
             Button { appState.processManager.stop(definition, in: project) } label: {
                 Image(systemName: "stop")
             }
-            .buttonStyle(.laradeckIcon(accent: .red))
+            .buttonStyle(.deckIcon(accent: .red))
             .help("Stop")
         case .starting, .stopping:
             ProgressView().controlSize(.small)

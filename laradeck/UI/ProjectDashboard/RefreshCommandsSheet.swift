@@ -1,4 +1,5 @@
 import SwiftUI
+import DeckDesign
 
 /// Lets the developer merge newly detected scripts/artisan/core processes into an existing project.
 struct RefreshCommandsSheet: View {
@@ -85,7 +86,7 @@ struct RefreshCommandsSheet: View {
                     }
                 }
             }
-            .laradeckCard(cornerRadius: 10)
+            .deckCard(cornerRadius: 10)
         }
     }
 
@@ -146,7 +147,7 @@ struct RefreshCommandsSheet: View {
             } label: {
                 Label("Cancel", systemImage: "xmark")
             }
-            .buttonStyle(.laradeckOutline)
+            .buttonStyle(.deckOutline)
             Spacer()
             Button {
                 apply()

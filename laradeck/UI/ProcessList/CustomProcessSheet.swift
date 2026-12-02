@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import DeckDesign
 
 /// Where a process being added/edited ends up — the built-in "Processes" list, a user-created
 /// group, or one of the two lifecycle-hook sections.
@@ -435,7 +436,7 @@ struct CustomProcessSheet: View {
                     }
                 }
             }
-            .laradeckCard(cornerRadius: 10)
+            .deckCard(cornerRadius: 10)
         }
     }
 

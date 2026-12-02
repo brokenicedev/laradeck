@@ -2,6 +2,7 @@ import DBEngineKit
 import MockAPIKit
 import SwiftUI
 import AppKit
+import DeckDesign
 
 struct MainWindowView: View {
     @Environment(AppState.self) private var appState
@@ -19,7 +20,7 @@ struct MainWindowView: View {
             SidebarView(showingAddProject: $showingAddProject)
                 .scrollContentBackground(.hidden)
                 // Glass themes keep the native translucent sidebar, like Snowflake Desktop.
-                .background(LaradeckTheme.current.glass ? Color.clear : LaradeckTheme.current.header)
+                .background(DeckStyle.current.glass ? Color.clear : DeckStyle.current.header)
                 .themedToolbar()
         } detail: {
             detailColumn

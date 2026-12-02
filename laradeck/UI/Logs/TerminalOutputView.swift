@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftTerm
+import DeckDesign
 
 /// Renders a `TerminalBufferSource`'s raw byte stream through SwiftTerm's own terminal engine —
 /// real ANSI color/style interpretation, not just a hand-rolled approximation. Used for both live
@@ -16,7 +17,7 @@ struct TerminalOutputView: NSViewRepresentable {
     var onSend: ((ArraySlice<UInt8>) -> Void)?
     var onSizeChanged: ((Int, Int) -> Void)?
     /// Captured when the parent body builds this view, so a theme change triggers `updateNSView`.
-    private let themeName = ThemeStore.shared.theme.name
+    private let themeName = DeckThemeStore.shared.theme.name
 
     func makeNSView(context: Context) -> SwiftTerm.TerminalView {
         let view = SwiftTerm.TerminalView(frame: .zero)
@@ -27,7 +28,7 @@ struct TerminalOutputView: NSViewRepresentable {
 
     /// Terminal colors follow the app theme; reassigned only when they actually change.
     private func applyTheme(to view: SwiftTerm.TerminalView) {
-        let theme = ThemeStore.shared.theme
+        let theme = DeckThemeStore.shared.theme
         if view.nativeBackgroundColor != theme.terminalBackground {
             view.nativeBackgroundColor = theme.terminalBackground
         }

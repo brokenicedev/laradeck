@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import DeckDesign
 
 /// Shows a project's custom logo or a colored initials avatar.
 struct ProjectFaviconView: View {

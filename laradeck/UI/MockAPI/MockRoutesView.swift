@@ -1,5 +1,6 @@
 import MockAPIKit
 import SwiftUI
+import DeckDesign
 
 /// Route list on the left, the selected route's editor on the right.
 struct MockRoutesView: View {
@@ -202,7 +203,7 @@ struct MockRouteEditor: View {
                 .foregroundStyle(.secondary)
         }
         .padding(14)
-        .laradeckCard()
+        .deckCard()
     }
 
     private var responsesCard: some View {
@@ -255,7 +256,7 @@ struct MockRouteEditor: View {
             }
         }
         .padding(14)
-        .laradeckCard()
+        .deckCard()
     }
 
     private func responseTab(_ response: MockResponse) -> some View {

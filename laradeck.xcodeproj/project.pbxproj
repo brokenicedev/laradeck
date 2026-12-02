@@ -196,7 +196,7 @@
 				DB0E0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "Packages/DBEngineKit" */,
 				DB0E0006A1B2C3D4E5F60006 /* XCLocalSwiftPackageReference "Packages/PhpSwitcherCore" */,
 				DB0E0009A1B2C3D4E5F60009 /* XCLocalSwiftPackageReference "Packages/DumpKit" */,
-				DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */,
+				DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */,
 				MA0E0009A1B2C3D4E5F60009 /* XCLocalSwiftPackageReference "Packages/MockAPIKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -782,10 +782,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../DeckKit;
-		};
 		DB0E0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "Packages/DBEngineKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/DBEngineKit;
@@ -805,6 +801,14 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/brokenicedev/deckkit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.1.0;
+			};
+		};
 		A7F1E20130416DB20056A054 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
@@ -826,17 +830,17 @@
 /* Begin XCSwiftPackageProductDependency section */
 		DE0C0007A1B2C3D4E5F60007 /* DeckProcess */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
 			productName = DeckProcess;
 		};
 		DE0C0005A1B2C3D4E5F60005 /* DeckDesign */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
 			productName = DeckDesign;
 		};
 		DE0C0002A1B2C3D4E5F60002 /* DeckGit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = DE0C0003A1B2C3D4E5F60003 /* XCLocalSwiftPackageReference "../DeckKit" */;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
 			productName = DeckGit;
 		};
 		6CC6911AAC765987F5801FBA /* SwiftTerm */ = {

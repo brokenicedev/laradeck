@@ -408,7 +408,7 @@
 				CODE_SIGN_ENTITLEMENTS = laradeck/laradeck.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = 9V7GQ329MP;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -422,7 +422,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = brokenice.it.laradeck;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -444,7 +444,7 @@
 				CODE_SIGN_ENTITLEMENTS = laradeck/laradeck.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = 9V7GQ329MP;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -458,7 +458,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = brokenice.it.laradeck;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -641,7 +641,7 @@
 				CODE_SIGN_ENTITLEMENTS = "laradeck/laradeck-AppStore.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = 9V7GQ329MP;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -655,7 +655,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = brokenice.it.laradeck;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -678,7 +678,7 @@
 				CODE_SIGN_ENTITLEMENTS = "laradeck/laradeck-AppStore.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = 9V7GQ329MP;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -692,7 +692,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = brokenice.it.laradeck;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -804,20 +804,20 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/brokenicedev/deckkit";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.2.1;
-			};
-		};
 		A7F1E20130416DB20056A054 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 2.7.0;
+			};
+		};
+		DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/brokenicedev/deckkit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.2.1;
 			};
 		};
 		EB908642ECA66B190BF6D7A6 /* XCRemoteSwiftPackageReference "SwiftTerm" */ = {
@@ -831,26 +831,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		DE0C0007A1B2C3D4E5F60007 /* DeckProcess */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
-			productName = DeckProcess;
-		};
-		DE0C0005A1B2C3D4E5F60005 /* DeckDesign */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
-			productName = DeckDesign;
-		};
-		DE0C0009A1B2C3D4E5F60009 /* DeckLocalization */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
-			productName = DeckLocalization;
-		};
-		DE0C0002A1B2C3D4E5F60002 /* DeckGit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
-			productName = DeckGit;
-		};
 		6CC6911AAC765987F5801FBA /* SwiftTerm */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = EB908642ECA66B190BF6D7A6 /* XCRemoteSwiftPackageReference "SwiftTerm" */;
@@ -872,6 +852,26 @@
 		DB0E0008A1B2C3D4E5F60008 /* DumpKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DumpKit;
+		};
+		DE0C0002A1B2C3D4E5F60002 /* DeckGit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
+			productName = DeckGit;
+		};
+		DE0C0005A1B2C3D4E5F60005 /* DeckDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
+			productName = DeckDesign;
+		};
+		DE0C0007A1B2C3D4E5F60007 /* DeckProcess */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
+			productName = DeckProcess;
+		};
+		DE0C0009A1B2C3D4E5F60009 /* DeckLocalization */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
+			productName = DeckLocalization;
 		};
 		MA0E0008A1B2C3D4E5F60008 /* MockAPIKit */ = {
 			isa = XCSwiftPackageProductDependency;

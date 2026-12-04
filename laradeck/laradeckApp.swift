@@ -24,7 +24,9 @@ struct laradeckApp: App {
         WindowGroup {
             MainWindowView()
                 .environment(appState)
+                .environment(\.locale, appState.language.locale)
                 .appThemed()
+                .id(appState.language)
         }
         .defaultSize(width: 980, height: 640)
         .commands {
@@ -55,20 +57,25 @@ struct laradeckApp: App {
         Window("Dumps", id: DumpsWindow.id) {
             DetachedDumpsWindow()
                 .environment(appState)
+                .environment(\.locale, appState.language.locale)
                 .appThemed()
+                .id(appState.language)
         }
         .defaultSize(width: 760, height: 620)
 
         MenuBarExtra("Laradeck", image: "MenuBarIcon") {
             MenuBarView()
                 .environment(appState)
+                .environment(\.locale, appState.language.locale)
                 .appThemed()
+                .id(appState.language)
         }
         .menuBarExtraStyle(.window)
 
         Settings {
             SettingsView()
                 .environment(appState)
+                .environment(\.locale, appState.language.locale)
                 .appThemed()
         }
     }

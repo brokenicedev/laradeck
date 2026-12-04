@@ -4,6 +4,7 @@ import Foundation
 import Observation
 import ServiceManagement
 import AppKit
+import DeckLocalization
 
 /// Root store: owns the project list and every service, and bridges persistence + process
 /// lifecycle into the UI layer.
@@ -165,11 +166,20 @@ final class AppState {
     /// Shown when Start All finds the project's Laradeck databases stopped.
     var pendingDatabaseStart: PendingDatabaseStart?
 
+    /// Interface language (Settings › General). Views refresh via `.id(language)` on window roots.
+    var language: AppLanguage = AppLocalization.savedLanguage {
+        didSet {
+            UserDefaults.standard.set(language.rawValue, forKey: AppLocalization.languageKey)
+            Localization.language = language
+        }
+    }
+
     private let store = ProjectStore()
     private var saveTask: Task<Void, Never>?
     private var dockerMonitorTask: Task<Void, Never>?
 
     init() {
+        AppLocalization.start()
         let logManager = LogManager()
         let notificationManager = NotificationManager()
         self.logManager = logManager

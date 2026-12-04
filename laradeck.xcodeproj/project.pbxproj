@@ -15,6 +15,7 @@
 		DE0C0001A1B2C3D4E5F60001 /* DeckGit in Frameworks */ = {isa = PBXBuildFile; productRef = DE0C0002A1B2C3D4E5F60002 /* DeckGit */; };
 		DE0C0004A1B2C3D4E5F60004 /* DeckDesign in Frameworks */ = {isa = PBXBuildFile; productRef = DE0C0005A1B2C3D4E5F60005 /* DeckDesign */; };
 		DE0C0006A1B2C3D4E5F60006 /* DeckProcess in Frameworks */ = {isa = PBXBuildFile; productRef = DE0C0007A1B2C3D4E5F60007 /* DeckProcess */; };
+		DE0C0008A1B2C3D4E5F60008 /* DeckLocalization in Frameworks */ = {isa = PBXBuildFile; productRef = DE0C0009A1B2C3D4E5F60009 /* DeckLocalization */; };
 		MA0E0007A1B2C3D4E5F60007 /* MockAPIKit in Frameworks */ = {isa = PBXBuildFile; productRef = MA0E0008A1B2C3D4E5F60008 /* MockAPIKit */; };
 /* End PBXBuildFile section */
 
@@ -71,6 +72,7 @@
 				DB0E0007A1B2C3D4E5F60007 /* DumpKit in Frameworks */,
 				DE0C0001A1B2C3D4E5F60001 /* DeckGit in Frameworks */,
 				DE0C0004A1B2C3D4E5F60004 /* DeckDesign in Frameworks */,
+				DE0C0008A1B2C3D4E5F60008 /* DeckLocalization in Frameworks */,
 				DE0C0006A1B2C3D4E5F60006 /* DeckProcess in Frameworks */,
 				MA0E0007A1B2C3D4E5F60007 /* MockAPIKit in Frameworks */,
 			);
@@ -132,6 +134,7 @@
 				DB0E0008A1B2C3D4E5F60008 /* DumpKit */,
 				DE0C0002A1B2C3D4E5F60002 /* DeckGit */,
 				DE0C0005A1B2C3D4E5F60005 /* DeckDesign */,
+				DE0C0009A1B2C3D4E5F60009 /* DeckLocalization */,
 				DE0C0007A1B2C3D4E5F60007 /* DeckProcess */,
 				MA0E0008A1B2C3D4E5F60008 /* MockAPIKit */,
 			);
@@ -806,7 +809,7 @@
 			repositoryURL = "https://github.com/brokenicedev/deckkit";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.1.0;
+				minimumVersion = 0.2.1;
 			};
 		};
 		A7F1E20130416DB20056A054 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
@@ -837,6 +840,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
 			productName = DeckDesign;
+		};
+		DE0C0009A1B2C3D4E5F60009 /* DeckLocalization */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE0C0003A1B2C3D4E5F60003 /* XCRemoteSwiftPackageReference "deckkit" */;
+			productName = DeckLocalization;
 		};
 		DE0C0002A1B2C3D4E5F60002 /* DeckGit */ = {
 			isa = XCSwiftPackageProductDependency;

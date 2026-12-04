@@ -153,6 +153,7 @@ struct GeneralSettingsView: View {
 
     @ViewBuilder
     private func notificationsSection(notificationManager: NotificationManager) -> some View {
+        @Bindable var notificationManager = notificationManager
         SettingsCheckRow(title: tr("Enable Notifications"), detail: notificationsDetail(notificationManager)) {
             Toggle("", isOn: $notificationManager.notificationsEnabled)
                 .toggleStyle(.switch)
